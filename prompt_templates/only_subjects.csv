@@ -1,0 +1,8 @@
+Relation,PromptTemplate
+hasArea,{subject_entity}
+hasCapacity,{subject_entity}
+countryLandBordersCountry,{subject_entity}
+personHasCityOfDeath,{subject_entity}
+seriesHasNumberOfEpisodes,{subject_entity}
+awardWonBy,{subject_entity}
+companyTradesAtStockExchange,{subject_entity}

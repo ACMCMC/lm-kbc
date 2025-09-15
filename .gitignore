@@ -1,0 +1,8 @@
+__pycache__
+.venv
+.conda
+test_saved_prompts/
+output/
+peft_prefix_tuning_test/
+wandb/
+outputs/

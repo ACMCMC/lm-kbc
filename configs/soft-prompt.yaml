@@ -1,0 +1,39 @@
+# Configuration for Soft Prompt model
+
+# Model configuration
+llm_path: "Qwen/Qwen3-8B"  # Base language model
+prompt_templates_file: "prompt_templates/only_subjects.csv"  # Path to prompt templates file
+train_data_file: "data/train.jsonl"  # Path to training data
+val_data_file: "data/val.jsonl"  # Path to validation data
+test_data_file: "data/test.jsonl"  # Path to test data
+use_quantization: false
+
+# Soft prompt parameters
+prompt_length: 10  # Number of trainable embedding vectors to prepend
+soft_prompt_position: "after_prompt"  # Position of soft prompts
+
+# Training parameters
+num_epochs: 300
+batch_size: 10
+max_training_target_tokens: 75
+max_new_tokens: 75
+learning_rate: 0.05  # Learning rate for the optimizer
+weight_decay: 0.01  # Weight decay for the optimizer
+# warmup_steps: 100  # Number of warmup steps for learning rate scheduler
+warmup_steps: null   # Don't use a scheduler
+adam_epsilon: 1e-8  # Epsilon for the Adam optimizer
+grad_clip_threshold: 2.5  # Gradient clipping threshold
+validation_frequency: 1  # Run validation every XX epochs
+seed: 2262  # Random seed for initialization
+should_log_embedding_statistics: false  # If enabled, we'll report embedding stats to Wandb (disable to speed up training)
+
+# Memory optimization parameters
+gradient_accumulation_steps: 1  # Increase gradient accumulation steps
+use_gradient_checkpointing: false  # Use gradient checkpointing to save memory
+
+# Output directory
+save_dir: "outputs_run_7"  # Directory to save trained prompts & eval results
+
+use_wandb: true  # Enable Weights & Biases logging
+wandb_project: "soft_prompt"  # Weights & Biases project name
+wandb_tags: ["soft-prompts", "knowledge-base-completion"]
